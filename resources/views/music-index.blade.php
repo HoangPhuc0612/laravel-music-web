@@ -25,9 +25,10 @@
         @foreach ($musics as $music)
             <div class="card p-2 music-item m-2" data-file="{{ asset('musics/' . $music->file_path) }}"
                 data-title="{{ $music->name }}" data-artist="{{ $music->artist }}"
+                data-image="{{ asset('images/' . $music->image) }}"
                 style="width: calc(20% - 20px); margin: 10px; cursor: pointer;">
 
-                <img src="#" alt="{{ $music->name }}" class="card-img-top"
+                <img src="{{ asset('images/' . $music->image) }}" alt="{{ $music->name }}" class="card-img-top"
                     style="height: 150px; object-fit: cover;">
 
                 <div class="card-body p-2">
@@ -36,26 +37,6 @@
                 </div>
             </div>
         @endforeach
-    </div>
-    <div class="modal fade" id="myModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title">Màn hình nhỏ</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-                    Nội dung bạn muốn hiển thị ở đây.
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                </div>
-
-            </div>
-        </div>
     </div>
 @endsection
 @section('footer')
@@ -113,7 +94,7 @@
                 const file = item.dataset.file;
                 const title = item.dataset.title;
                 const artist = item.dataset.artist;
-                const thumb = item.dataset.thumb ?? "https://via.placeholder.com/60";
+                const thumb = item.dataset.image ?? "https://via.placeholder.com/60";
 
                 audioSource.src = file;
                 audio.load();

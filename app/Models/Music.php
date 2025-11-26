@@ -10,5 +10,6 @@ class Music extends Model
         'name',
         'artist',
         'file_path',
+        'image'
     ];
 }

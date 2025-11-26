@@ -24,7 +24,8 @@ class UpdateMusicRequest extends FormRequest
         return [
             'name'=>'required',
             'artist'=>'required',
-            'file_path'=>'mimes:mp3,wav,flac,ogg'
+            'file_path'=>'mimes:mp3,wav,flac,ogg',
+            'image'=>'mimes:jpg,png,jpeg'
         ];
     }
     public function messages() {
@@ -32,6 +33,7 @@ class UpdateMusicRequest extends FormRequest
             'name.required'=>'Bạn cần nhập tên bài hát',
             'artist.required'=>'Bạn cần nhập tên ca sỹ',
             'file_path.mimes'=>'Định dạng bài hát phải là mp3, wav, flac hoặc ogg',
+            'image.mimes'=>'Định dạng ảnh bài hát phải là jpg, png, jpeg',
         ];
     }
 }

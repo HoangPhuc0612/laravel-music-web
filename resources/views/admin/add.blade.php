@@ -20,6 +20,13 @@
                 <p class="alert-danger" style="padding-left: 20px">{{ $errors->first('artist') }}</p>
             @endif
             <div class="mb-3">
+                <label class="form-label">File Ảnh (JPG, PNG, JPEG)</label>
+                <input type="file" name="image" class="form-control" accept=".jpg, .png, .jpeg" required>
+            </div>
+            @if ($errors->has('image'))
+                <p class="alert-danger" style="padding-left: 20px">{{ $errors->first('image') }}</p>
+            @endif
+            <div class="mb-3">
                 <label class="form-label">File nhạc (MP3, WAV, OGG)</label>
                 <input type="file" name="file_path" class="form-control" accept=".mp3, .wav, .flac" required>
             </div>

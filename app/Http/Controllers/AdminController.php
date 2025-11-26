@@ -30,27 +30,35 @@ class AdminController extends Controller
         return view("admin.add",compact('user','title'));
     }
     public function them_bai_hat_vao_database(MusicStoreRequest $request){
-        if ($request->hasFile('file_path')) {
-            $file = $request->file('file_path');
-            $name = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-            $ext = $file->getClientOriginalExtension();
-            $slug = Str::slug($name);
-            $newName = $slug . '.' . $ext;
-            $filePath = public_path('musics/' . $newName);
+        $file = $request->file('file_path');
+        $name = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+        $ext = $file->getClientOriginalExtension();
+        $slug = Str::slug($name);
+        $newName = $slug . '.' . $ext;
+        $filePath = public_path('musics/' . $newName);
 
-            // Nếu tên file mới trùng với file khác
-            if (file_exists($filePath)) {
-                return redirect()->back()->withErrors('File này đã tồn tại trong thư mục musics');
-            }
-
-            // Lưu file mới
-            $file->move(public_path('musics'), $newName);
+        if (file_exists($filePath)) {
+            return redirect()->back()->withErrors('File này đã tồn tại trong thư mục musics');
         }
+        $file->move(public_path('musics'), $newName);
+
+        $image = $request->file('image');
+        $image_name = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+        $image_ext = $image->getClientOriginalExtension();
+        $image_slug = Str::slug($image_name);
+        $image_newName = $image_slug . '.' . $image_ext;
+        $image_filePath = public_path('images/' . $image_newName);
+
+        if (file_exists($image_filePath)) {
+            return redirect()->back()->withErrors('File này đã tồn tại trong thư mục images');
+        }
+        $image->move(public_path('images'), $image_newName);
 
         $music = Music::create([
             'name' => $request->name,
             'artist' => $request->artist,
             'file_path' => $newName,
+            'image'=>$image_newName
         ]);
         return redirect()->route('admin.index')->with('success', 'Thêm bài hát thành công');
     }
@@ -87,6 +95,30 @@ class AdminController extends Controller
             $file->move(public_path('musics'), $newName);
 
             $music->file_path = $newName;
+        }
+
+        // Nếu có file mới upload
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $image_name = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+            $image_ext = $image->getClientOriginalExtension();
+            $image_slug = Str::slug($image_name);
+            $image_newName = $image_slug . '.' . $image_ext;
+            $image_filePath = public_path('images/' . $image_newName);
+
+            if (file_exists($image_filePath) && $image_newName!==$music->image) {
+                return redirect()->back()->withErrors(['image'=>'File này đã tồn tại trong thư mục images']);
+            }
+            
+            // Xóa file cũ nếu tồn tại
+            // $oldFilePath = public_path('images/' . $music->image);
+            // if (file_exists($oldFilePath)) {
+            //     unlink($oldFilePath);
+            // }
+
+            $image->move(public_path('images'), $image_newName);
+
+            $music->image = $image_newName;
         }
 
         // Cập nhật các trường khác
